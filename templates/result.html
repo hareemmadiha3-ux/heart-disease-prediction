@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>❤️ Your Result</h1>
+
+    <h2>{{data.risk}}%</h2>
+
+    <div style="background:#ddd; border-radius:10px; overflow:hidden;">
+        <div style="width:{{data.risk}}%; 
+                    background:{% if data.level=='Low Risk' %}#28a745
+                               {% elif data.level=='Moderate Risk' %}#ffc107
+                               {% else %}#dc3545{% endif %};
+                    color:white; padding:10px;">
+            {{data.level}}
+        </div>
+    </div>
+
+    <h3>⚠️ Risk Factors</h3>
+    <ul>
+        {% for r in data.risks %}
+        <li>{{r}}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>🛡️ Precautions</h3>
+    <ul>
+        {% for p in data.precautions %}
+        <li>{{p}}</li>
+        {% endfor %}
+    </ul>
+
+    <br>
+    <a href="/">
+        <button>🔄 Check Again</button>
+    </a>
+
+</div>
+
+</body>
+</html>
